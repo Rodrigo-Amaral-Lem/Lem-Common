@@ -1,8 +1,7 @@
 # LEM Common
 
 The shared contract, resources, maintenance tools and cross-component documentation for the LEM
-client and server. The current source is labelled **0.2.0**, with checklist **6** and the
-subsequently approved fixes included.
+client and server. Release **0.13.0** uses checklist **8** with both Entra and legacy authentication.
 
 | Guide | Use it for |
 | --- | --- |

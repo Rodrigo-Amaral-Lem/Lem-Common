@@ -7,6 +7,10 @@ separate from the maintained reading path.
 
 ## Authentication and deployment boundary
 
+In Entra mode, Microsoft handles sign-in and conditional access. LEM validates signed SAML responses against published tenant keys, exchanges native codes with PKCE and issues eight-hour sessions. A local binding to the tenant and user object grants the local role. A separate app-only Graph credential resolves emails during provisioning. Restrict the private HTTP listener to BunkerWeb.
+
+### Legacy password authentication
+
 The server stores salted scrypt password representations and SHA-256 session-token digests, not
 recoverable plaintext passwords/raw session tokens. The API requires passwords of at least 12
 characters. New sessions expire 365 days after login, measured and enforced by the server.

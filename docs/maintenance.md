@@ -448,4 +448,6 @@ from an unchanged local profile.
 
 Use the [report contract](report-contract.md#template-history-and-station-identity) to map v7 answers and evidence to v8. Exercise correction and PDF/ZIP export for preventive, corrective and commissioning reports. Test the last recoverable instant and the exact UTC deadline for the 48-hour request and 14-day membership periods. Include recovery by preventive Excel reimport and independent request/coverage deadlines.
 
+Release 0.13.0 consolidates the Entra pilot and legacy builds with Android code 201 and checklist v8. The first compatible Entra client is 0.12.1. Legacy keeps its 0.11.2 floor. Both server ceilings advance to 0.13.0 before client rollout. Preserve database account IDs and synchronize pending work before changing the selected server.
+
 Release 0.12.0 consolidates the Contratos report filter and advances Android to code 199. The filter reads existing contract summaries. The minimum client remains 0.11.2 and checklist v8 remains current. Update the server ceiling to 0.12.0 before distributing the client.
