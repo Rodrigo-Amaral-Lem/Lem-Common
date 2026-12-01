@@ -392,7 +392,9 @@ not be presented as proof that the 50 V criterion applies to every installation.
 is cleared on state change or user focus in the notes editor. Custom/modified text survives, even
 if a user later types the same words as the suggestion. `auto_assessment` identifies calculated
 states for invalid-reference cleanup. Client input offers suggestions; server validation does not
-reinsert a dismissed suggestion. A calculated NOK still requires a nonempty observation at closure.
+reinsert a dismissed suggestion. Editing an unrelated measurement leaves the dismissed observation empty.
+A change in the calculated state or reason can produce a new suggestion. A calculated NOK still
+requires a nonempty observation at closure.
 
 ## Contract instructions for a PCVE
 
