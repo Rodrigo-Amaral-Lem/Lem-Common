@@ -56,7 +56,7 @@ Do not copy a component snapshot over Common without reviewing why it differs.
 
 ## Version and branding ownership
 
-The application/API and latest client are `0.14.0`. Entra admits clients from `0.12.1` and legacy from `0.11.2`; older admitted clients receive an update notice. Android uses version code 202 and all three intervention types use checklist v8. Clients older than 0.11.2 receive the upgrade explanation at login and on authenticated requests. See the [version policy](maintenance.md#version-policy).
+The application/API and latest client are `0.15.0`. Entra admits clients from `0.12.1` and legacy from `0.11.2`; older admitted clients receive an update notice. Android uses version code 204 and all three intervention types use checklist v8. Clients older than 0.11.2 receive the upgrade explanation at login and on authenticated requests. See the [version policy](maintenance.md#version-policy).
 
 Brand assets must be deliberately incorporated into the responsible repository with their usage
 and provenance recorded. Adding an image to a developer's local folders does not include it in

@@ -1,7 +1,7 @@
 # LEM Common
 
 The shared contract, resources, maintenance tools and cross-component documentation for the LEM
-client and server. Release **0.14.0** uses checklist **8** with both Entra and legacy authentication.
+client and server. Release **0.15.0** uses checklist **8** with both Entra and legacy authentication.
 
 | Guide | Use it for |
 | --- | --- |

@@ -113,6 +113,10 @@ clang-format -i ..\App\app\src\Checklist.h
 QML can be formatted with the matching Qt `qmlformat` without import sorting/attribute
 normalization. Formatting tools are development dependencies, not application runtime requirements.
 
+## GitHub distribution
+
+Follow the [App publication workflow](../../App/docs/build-and-release.md#publish-a-github-release) for native packaging, the release APK signer, asset names, hashes, local rehearsals and the user-owned publication step. Keep server policy bounds numeric so existing stable clients can read them. New clients send their complete SemVer version. A prerelease is below its matching final, including at the mandatory minimum. A trial of a future base version needs a development server whose latest admitted base is high enough. Review the Terms and Privacy Notice whenever the update service or the data exchanged changes.
+
 ## Release and contract changes
 
 App/CMake declarations, `App/app/src/main.cpp`, Android version name/code, Server's compatibility
@@ -447,6 +451,8 @@ refreshed revision. Test lost draft and photo acknowledgements and a pending his
 from an unchanged local profile.
 
 Use the [report contract](report-contract.md#template-history-and-station-identity) to map v7 answers and evidence to v8. Exercise correction and PDF/ZIP export for preventive, corrective and commissioning reports. Test the last recoverable instant and the exact UTC deadline for the 48-hour request and 14-day membership periods. Include recovery by preventive Excel reimport and independent request/coverage deadlines.
+
+Preview 0.15.0-rc.1 uses Android code 204 and checklist v8. The Entra minimum remains 0.12.1 and the legacy minimum 0.11.2. The numeric server ceiling is 0.15.0. Install the updated server before testing the preview app. The next public build, including the stable 0.15.0, needs a higher Android code.
 
 Release 0.14.0 keeps checklist v8 and the existing API and storage formats. The Entra minimum is 0.12.1 and the legacy minimum is 0.11.2. Set the server ceiling to 0.14.0 before distributing Android code 202 or the desktop update. A 0.13.0 client can continue working and receives an update notice.
 
