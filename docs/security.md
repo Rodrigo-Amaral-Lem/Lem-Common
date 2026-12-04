@@ -49,6 +49,10 @@ contains a version-based Qt Network patch advisory for versions below 6.12.1; a 
 retain its version number, so check the actual SDK's provenance independently. No new external CVE
 verification was performed for this documentation-only review.
 
+## Work-order route data
+
+The server sends the two coordinates and the planned departure time to Google Routes when it needs a driving estimate. The API key stays in the server configuration. Assigned technicians record arrival and departure from the route. An administrator correcting an event must give a reason. The history preserves the original and the dated corrections with their respective actors. Closed visits retain the location revision used at the time.
+
 ## Limits enforced in source
 
 Binary-size limits below use MiB/KiB unless explicitly marked as the proxy's configured MB value.

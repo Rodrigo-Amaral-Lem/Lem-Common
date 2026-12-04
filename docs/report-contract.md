@@ -1,7 +1,7 @@
 # Current report contract
 
 The canonical starting template is [shared/checklist-v1.json](../shared/checklist-v1.json), version
-**8**. App and Server keep tracked copies. This guide describes the present source rather than the
+**10**. App and Server keep tracked copies. This guide describes the present source rather than the
 superseded behavior of older version notes.
 
 ## Public report identifiers and export names
@@ -68,7 +68,7 @@ to make an old report pass. PDF/ZIP must retain the entire observation across pa
 | `notes_disabled`, `media_disabled` | Hide observation/attachment controls; existing historical data is not silently deleted |
 | `na_notes_default` | Editable suggestion when entering N/A with empty notes; unchanged suggestion is removed when leaving N/A |
 | `nok_notes_default` | Suggest this observation on NOK when the editor has no custom note. |
-| `assessment_required` | Require an explicit test result at closure. MAN.14 permits an unavailable reading alongside the selected OK/NOK result. |
+| `assessment_required` | Require an assessment at closure. With instantaneous or selective MAN.12, an OK in MAN.14 requires a numeric measured time. |
 | `notes_button_hidden` | Hide the observation toggle; required fields still open automatically |
 | `notes_visible` | Keep the observation field visible, including FIN.02 without general media controls |
 | `supports_signature` | Allow a signer name and referenced signature evidence |
@@ -89,10 +89,10 @@ to make an old report pass. PDF/ZIP must retain the entire observation across pa
 - **CARG.07:** optional general observations, photographs and videos, no status buttons.
 - **FIN.02:** general media controls are hidden; notes and dedicated signature controls remain available.
 - **MAN.02:** OK/NOK/N/A; NOK requires an observation, N/A does not.
-- **MAN.12:** configured trip time in integer milliseconds or NA. A photograph is optional.
+- **MAN.12:** absent/zero is **Instantâneo**, **Seletivo** is the named selective setting, and a positive whole number of milliseconds sets a custom limit. Explicit NA remains distinct. A photograph is optional.
 - **MAN.13:** requires an entered current-trip result or N/A, with a photograph when applicable. N/A requires an observation but exempts the photograph.
   OK/NOK is an independent evaluation and cannot fill the value.
-- **MAN.14:** measured trip time in integer milliseconds or NA, with a technician-selected OK/NOK/N/A. An unavailable reading can coexist with OK or NOK. OK and NOK require a photograph. NOK and a test assessment of N/A require an observation. An N/A assessment makes the photograph optional.
+- **MAN.14:** in v10 the fixed OK ranges are 0–300 ms for instantaneous and 130–500 ms for selective, inclusive. For a positive limit the suggestion is OK up to that limit and NOK above. An operator can override either custom verdict. The override records the configured and measured milliseconds so formatting or synchronization preserves it and a different limit or reading triggers recalculation. A fixed OK requires a numeric measurement. OK and NOK require a photograph. NOK and N/A require an observation. N/A exempts the photograph.
 
 - **MAN.16–MAN.19:** require a manually entered insulation result or N/A. Instrument text such as
   `>500 MΩ` or `OL` remains possible; do not impose the voltage grammar on these fields.
@@ -127,7 +127,7 @@ and [calculated assessment boundaries](../shared/maintenance-cases.json).
 | MAN.07–MAN.09 | Up to 3 integer digits and 2 decimals; V; 207–253 inclusive is in range |
 | MAN.10 | Up to 3 integer digits and 2 decimals; V; 50 or higher is flagged out of range |
 | MAN.11 and MAN.13 | Up to 6 integer digits, no decimals, mA; configured MAN.11 must exceed zero at closure |
-| MAN.12 and MAN.14 | 0–999999 ms, whole milliseconds or NA. The form shows `1s = 1000ms`. |
+| MAN.12 and MAN.14 | 0–999999 ms, whole milliseconds or NA. MAN.12 also accepts Seletivo and defaults to Instantâneo. The form shows `1s = 1000ms`. |
 | MAN.20 | Up to 5 integer digits and 2 decimals; Ω; automatic comparison against 50 / (MAN.11 / 1000), with the temporary criterion described below |
 
 Decimal point or comma is accepted; display normalizes to comma and unit. An out-of-range voltage
@@ -141,7 +141,7 @@ The template's required-photo items are SEG.01, SITE.02–SITE.04, QVE.01/QVE.04
 EST.01/EST.05/EST.06/EST.13/EST.16, MAN.04–MAN.10/MAN.13/MAN.14/MAN.16–MAN.20/MAN.23, each generated CARG.01.xx, CARG.05 and
 FIN.01. N/A exempts a photograph, including for MAN.13 and MAN.14.
 MAN.16–20 require a photograph for either OK or NOK and an observation for N/A. Any mandatory
-evidence requirement always means a photograph; videos never satisfy it. Editable drafts and administrator correction copies upgrade to v8 on both client and server. Historical closed snapshots keep their original form.
+evidence requirement always means a photograph; videos never satisfy it. Editable drafts and administrator correction copies upgrade to v10 on both client and server. Historical closed snapshots keep their original form.
 
 Connector configuration expands one CARG.01.xx per physical connector, including repeated types.
 The displayed Type 2 name is **AC Type 2**. Import and connector parsing continue to accept
@@ -149,7 +149,7 @@ The displayed Type 2 name is **AC Type 2**. Import and connector parsing continu
 names, order and counts during first synchronization, so the wording change alone is not a
 configuration conflict. Existing frozen connector labels/metadata use the new name for display
 and PDF export without changing answers, evidence IDs or the original Excel source cells.
-Known aliases normalize to common names; invalid counts/types are rejected. The implementation
+MastHood is a supported connector in the station editor and Excel import. Its canonical label is `MastHood`. Counts and repeated entries each produce a separate CARG.01.xx. Known aliases normalize to common names; invalid counts/types are rejected. The implementation
 allows up to 64 configured connectors and retains a fallback question when type information is
 unavailable. [Connector cases](../shared/connector-cases.json) are shared across implementations.
 
@@ -160,9 +160,9 @@ questions.
 
 ## Template history and station identity
 
-Preventive, corrective and commissioning reports use v8. When a v7 draft or closed-report correction opens, the old MAN.12 current reading moves to MAN.13 and old MAN.13–MAN.22 move to MAN.15–MAN.24. Answers, notes and evidence follow their question. The two new times start empty. Both must be answered before closure or replacement. A correction leaves its closed original available until the server accepts the replacement. PDF and ZIP use the accepted report’s own form version, units, assessments and evidence checkpoints.
+Preventive, corrective and commissioning reports use v10. The v9 → v10 projection preserves existing operator verdicts for positive delays, notes and evidence. The v8 → v9 projection preserves field IDs and evidence and re-evaluates the instantaneous setting in editable drafts and corrections. When a v7 draft or closed-report correction opens, the old MAN.12 current reading moves to MAN.13 and old MAN.13–MAN.22 move to MAN.15–MAN.24. Answers, notes and evidence follow their question. The two new times start empty. From v9 a blank configured time means instantaneous. Confirm the measured result before closure or replacement. A correction leaves its closed original available until the server accepts the replacement. PDF and ZIP use the accepted report’s own form version, units, assessments and evidence checkpoints.
 
-Earlier editable reports pass through v7 on their way to v8. In the v6 → v7 step, MAN.21 general notes/evidence move to MAN.22; EST.10's full answer is archived
+Earlier editable reports pass through v7, v8 and v9 rules on their way to v10. In the v6 → v7 step, MAN.21 general notes/evidence move to MAN.22; EST.10's full answer is archived
 under `payload.retired_answers`, its notes/evidence move to EST.18. New MAN.21 needs after-maintenance
 photographs (or an N/A observation). EST.01 includes before-cleaning views, EST.13 only tariff and
 EST.16 only DGEG stickers. EST.15 uses TPM for the payment terminal and suggests `Sem TPM` for N/A.
@@ -177,7 +177,7 @@ correction commits; existing revisions and ownership checks still apply.
 Already-closed offline v6 and v7 reports use `frozen_history: true` during staged draft/evidence/closure
 upload. The server marks `template.frozen_upload` until closure; this staging record cannot be edited
 or converted by another device. The immutable v6 template is retained in `shared/checklist-v6.json`.
-The v7 snapshot is retained in [checklist-v7.json](../shared/checklist-v7.json). New editable reports use v8.
+The v7 snapshot is retained in [checklist-v7.json](../shared/checklist-v7.json). The [v8 snapshot](../shared/checklist-v8.json) also remains available for historical closures and pending acknowledgements. The [v9 snapshot](../shared/checklist-v9.json) preserves that version’s instantaneous and manual-delay rules for frozen records. New editable reports use v10.
 Lost PUT, photo DELETE and photo replacement acknowledgements compare equivalent payloads and verify
 the expected revision. Evidence acknowledgements additionally check the removed photo ID and, on
 replacement, the new ID and digest. A locally closed older correction reopens for current-form review
@@ -349,6 +349,8 @@ colours, minimum 14 mm height and safety margin. Publish shared assets with
 
 ## PDF presentation
 
+Contract PDFs reserve page one for the issuer and client logos and identifying fields. The first question begins on page two in local exports, server exports and copies embedded in ZIPs. Identification that exceeds the cover is included in full at the end. Closed snapshots retain the form version used to interpret measurements.
+
 PDF exports omit the charger `location` (Local) field while retaining the address (Morada).
 Empty observation-only items display `Sem observações`; ordinary unanswered checklist items
 retain `Por preencher`. Written notes and historical values remain visible.
@@ -371,11 +373,11 @@ preserve copied spaces and canonical omega without changing PDF offsets. The sha
 measurement formatter follows the app's validated rules; run measurement/PDF tests
 when those rules change. Update and publish all shared files together.
 
-## Calculated assessments and suggested observations (v8)
+## Calculated assessments and suggested observations (v8 to v10)
 
 MAN.13 is NOK at or below 0.5 × MAN.11 or at or above 1.05 × MAN.11, including both endpoints.
 MAN.20 is NOK when R > 50 / (MAN.11 / 1000); equality is accepted. Otherwise it is OK, with the
-high-earth observation when R > 50 Ω. MAN.13 and MAN.14 suggest “Proteção diferencial não dispara” for NOK and “Não testado devido a veículo em carga” for N/A. MAN.14 records the technician’s assessment. Exact integer cross-products avoid rounding at boundaries.
+high-earth observation when R > 50 Ω. MAN.13 and MAN.14 suggest “Proteção diferencial não dispara” for NOK and “Não testado devido a veículo em carga” for N/A. For instantaneous trips from v9 onwards, MAN.14 calculates the assessment from the numeric reading and suggests “Tempo de disparo superior a 300 ms” above the limit. Version 10 also calculates a fixed range for Seletivo and an editable suggestion for positive delays. Exact integer cross-products avoid rounding at boundaries.
 Both implementations share `maintenance-cases.json`; the server recomputes the assessment even if a
 client sends OK. Invalid/NA/zero configured current never enters division or generates a result.
 

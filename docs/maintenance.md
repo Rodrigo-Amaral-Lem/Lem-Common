@@ -189,6 +189,20 @@ and a deliberate choice about existing drafts versus closed history. Editable-re
 use explicit functions in both components; do not assume a future template addition automatically
 migrates all reports.
 
+### 0.16.0 consolidated release
+
+App and Server 0.16.0 ship checklist v10 and Android code 208. The first compatible client is 0.15.3. Both authentication modes admit it with an update notice and reject older clients at login and on authenticated requests. Update the server policy before rolling out the app.
+
+This release includes work-order routes with reusable company bases and rest stops, audited arrival and departure corrections, MastHood connectors and a dedicated cover for contract PDFs. Reports support instantaneous and selective trip ranges and editable assessments for custom delays. The bundled bilingual Terms of Use and Privacy Notice cover route planning and visit records. The latest privacy revision, 2026-12-03.3, covers the correction history.
+
+### 0.15.3 integration candidate
+
+App and Server use 0.15.3, Android code 207 and checklist v10. The minimum client is 0.15.3 in both authentication modes. This revision adds the selective 130–500 ms timing range, explicit I/S controls and operator overrides for positive configured delays. Closed v9 reports retain their original semantics. The changes use the existing report data and audience. The bundled legal revision remains 2026-12-03.3.
+
+### 0.15.2 integration candidate
+
+App and Server use 0.15.2, Android code 206 and checklist v9. Both auth modes require client 0.15.2. Coordinate the API update with client installation over the existing profile. The changes add work-order route planning and audited visits, recognize MastHood connectors and apply the inclusive 300 ms rule for instantaneous differential trips. The contract PDF reserves page one for identification. The bundled bilingual Terms and Privacy Notice cover route planning and visit records. Privacy revision `2026-12-03.3` covers administrator corrections. Both documents retain their LEM approval status.
+
 ### Historical release notes
 
 The following entries record past implementation and preparation decisions, including their
