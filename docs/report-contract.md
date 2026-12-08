@@ -92,7 +92,7 @@ to make an old report pass. PDF/ZIP must retain the entire observation across pa
 - **MAN.12:** absent/zero is **Instantâneo**, **Seletivo** is the named selective setting, and a positive whole number of milliseconds sets a custom limit. Explicit NA remains distinct. A photograph is optional.
 - **MAN.13:** requires an entered current-trip result or N/A, with a photograph when applicable. N/A requires an observation but exempts the photograph.
   OK/NOK is an independent evaluation and cannot fill the value.
-- **MAN.14:** in v10 the fixed OK ranges are 0–300 ms for instantaneous and 130–500 ms for selective, inclusive. For a positive limit the suggestion is OK up to that limit and NOK above. An operator can override either custom verdict. The override records the configured and measured milliseconds so formatting or synchronization preserves it and a different limit or reading triggers recalculation. A fixed OK requires a numeric measurement. OK and NOK require a photograph. NOK and N/A require an observation. N/A exempts the photograph.
+- **MAN.14:** in v10 the fixed OK ranges are 0–300 ms for instantaneous and 130–500 ms for selective, inclusive. For a positive limit the suggestion is OK up to that limit and NOK above. An operator can override either custom verdict. The override records the configured and measured milliseconds so formatting or synchronization preserves it and a different limit or reading triggers recalculation. Marking only the reading unavailable after a manual selection preserves the independent verdict and clears its numeric override pair. A subsequent numeric reading recalculates the verdict. A fixed OK requires a numeric measurement. OK and NOK require a photograph. NOK and N/A require an observation. N/A exempts the photograph.
 
 - **MAN.16–MAN.19:** require a manually entered insulation result or N/A. Instrument text such as
   `>500 MΩ` or `OL` remains possible; do not impose the voltage grammar on these fields.
@@ -226,7 +226,9 @@ independent assessment. Evidence limits and security boundaries are in [Security
 The app also exports a closed report locally when every original is available, without requiring
 network access or prior synchronization. Local ZIPs use the same PDF name and media folder structure,
 preserve original bytes, and include `sync_pending` in the report JSON to identify unacknowledged local
-work. Public report/evidence fields are exported; private paths, upload flags and conflict/in-flight
+work. The JSON identifies the physical station with `station_id` and the planned visit with
+`work_item_id` when those associations exist, including visits closed offline. Public report/evidence
+fields are exported; private paths, upload flags and conflict/in-flight
 state are excluded. Exporting does not change the report's owner, status, revision or sync state.
 
 ## N/A observations and suggestions
