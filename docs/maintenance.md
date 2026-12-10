@@ -189,6 +189,10 @@ and a deliberate choice about existing drafts versus closed history. Editable-re
 use explicit functions in both components; do not assume a future template addition automatically
 migrates all reports.
 
+### 0.17.0 consolidated release
+
+App and Server 0.17.0 retain checklist v10 and the 0.15.3 client minimum. Android code 213 upgrades the published RC3 (211) and the Dev trial (212). Deploy Server 0.17.0 before distributing the clients so both authentication modes admit the new version. Catalogue confirmation receipts protect retries across shared contracts. Existing clients can continue using their current protocol and receive an update notice. The release preserves the existing bilingual legal documents.
+
 ### 0.16.0 consolidated release
 
 App and Server 0.16.0 ship checklist v10 and Android code 208. The first compatible client is 0.15.3. Both authentication modes admit it with an update notice and reject older clients at login and on authenticated requests. Update the server policy before rolling out the app.

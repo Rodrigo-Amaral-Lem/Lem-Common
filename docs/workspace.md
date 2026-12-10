@@ -56,7 +56,7 @@ Do not copy a component snapshot over Common without reviewing why it differs.
 
 ## Version and branding ownership
 
-The integration baseline is App 0.16.1-rc.2 (Android code 210), API 0.16.1 and checklist v10. Both authentication modes retain the 0.15.3 client minimum. Earlier compatible clients can use their existing sign-in flow and ignore the additional route fields. Explicit Microsoft account selection requires the updated server. The **Regressar à LEM** link after Microsoft sign-in requires both the updated Android app and server. Earlier combinations use the existing loopback return. Clients on 0.15.3 see an update notice. Clients below 0.15.3 receive the upgrade explanation at login and on authenticated requests. See the [version policy](maintenance.md#version-policy).
+The integration baseline is App 0.17.0 (Android code 213), API 0.17.0 and checklist v10. Both authentication modes retain the 0.15.3 client minimum. Earlier compatible clients can use their existing sign-in flow and ignore the additional route fields. Explicit Microsoft account selection requires the updated server. The **Regressar à LEM** link after Microsoft sign-in requires both the updated Android app and server. Earlier combinations use the existing loopback return. Clients on 0.15.3 see an update notice. Clients below 0.15.3 receive the upgrade explanation at login and on authenticated requests. See the [version policy](maintenance.md#version-policy).
 
 Brand assets must be deliberately incorporated into the responsible repository with their usage
 and provenance recorded. Adding an image to a developer's local folders does not include it in
