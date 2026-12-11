@@ -189,6 +189,10 @@ and a deliberate choice about existing drafts versus closed history. Editable-re
 use explicit functions in both components; do not assume a future template addition automatically
 migrates all reports.
 
+### 0.18.0 consolidated release
+
+TomTom supplies travel times for ordinary work-order legs in both authentication modes. Deploy Server 0.18.0 before distributing App 0.18.0 (Android code 214). The numeric minimum is 0.16.1, the first client generation that renders the provider attribution. Stable 0.17.0 clients receive an update notice. Checklist v10 and stored report formats are unchanged. The bundled bilingual Terms of Use and Privacy Notice carry the 2026-12-09 revision and retain their approval status.
+
 ### 0.17.0 consolidated release
 
 App and Server 0.17.0 retain checklist v10 and the 0.15.3 client minimum. Android code 213 upgrades the published RC3 (211) and the Dev trial (212). Deploy Server 0.17.0 before distributing the clients so both authentication modes admit the new version. Catalogue confirmation receipts protect retries across shared contracts. Existing clients can continue using their current protocol and receive an update notice. The release preserves the existing bilingual legal documents.
