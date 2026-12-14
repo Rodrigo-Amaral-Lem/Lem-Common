@@ -189,6 +189,16 @@ and a deliberate choice about existing drafts versus closed history. Editable-re
 use explicit functions in both components; do not assume a future template addition automatically
 migrates all reports.
 
+### 0.18.1 compatible update
+
+Deploy Server 0.18.1 before App 0.18.1 (Android code 218). The minimum stays at 0.16.1.
+Compatible older clients receive the update notice. The new client needs the contract editing
+routes and a server that accepts its version. Test renaming and membership changes with an
+isolated contract, including rejected concurrent writes and recovery. Confirm that existing
+reports, orders and station IDs still refer to the same contract. The ID filters and temporary
+photo zoom are client-side. Checklist v10, stored report formats and the bilingual legal revision
+of 2026-12-09 are unchanged.
+
 ### 0.18.0 consolidated release
 
 TomTom supplies travel times for ordinary work-order legs in both authentication modes. Deploy Server 0.18.0 before distributing App 0.18.0 (Android code 214). The numeric minimum is 0.16.1, the first client generation that renders the provider attribution. Stable 0.17.0 clients receive an update notice. Checklist v10 and stored report formats are unchanged. The bundled bilingual Terms of Use and Privacy Notice carry the 2026-12-09 revision and retain their approval status.
