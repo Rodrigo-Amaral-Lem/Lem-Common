@@ -189,6 +189,14 @@ and a deliberate choice about existing drafts versus closed history. Editable-re
 use explicit functions in both components; do not assume a future template addition automatically
 migrates all reports.
 
+### 0.19.1 compatible update
+
+Deploy Server 0.19.1 before App 0.19.1 (Android code 220). Check that the public policy
+advertises 0.19.1 as the latest client in the selected authentication mode. Clients from
+0.16.1 through 0.19.0 can continue to sign in and receive an update notice. The new menus
+and work order navigation use the existing API, permissions and checklist v10. Upgrading
+from 0.19.0 requires no additional database migration.
+
 ### 0.19.0 consolidated release
 
 Deploy Server 0.19.0 before App 0.19.0 (Android code 219). The minimum stays at 0.16.1.
