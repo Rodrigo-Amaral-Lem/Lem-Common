@@ -189,6 +189,18 @@ and a deliberate choice about existing drafts versus closed history. Editable-re
 use explicit functions in both components; do not assume a future template addition automatically
 migrates all reports.
 
+### 0.19.0 consolidated release
+
+Deploy Server 0.19.0 before App 0.19.0 (Android code 219). The minimum stays at 0.16.1.
+Earlier compatible clients, including 0.18.1, receive an update notice. The new workbook
+and report operations are additive. Startup adds nullable audit details. Back up the
+database before updating and verify both authentication modes against the client policy.
+
+Use Qt 6.12.1 and Android NDK r30 (30.0.16248370). Check a cold start on arm64 and x86_64.
+Test partial reimports of both contract types with open and closed reports and verify the
+operator on every imported row. Check administrative closure, stale revisions and corrections
+of local times against the saved UTC instants. Checklist v10 remains unchanged.
+
 ### 0.18.1 compatible update
 
 Deploy Server 0.18.1 before App 0.18.1 (Android code 218). The minimum stays at 0.16.1.

@@ -251,6 +251,19 @@ failing only on upload.
 
 FIN.02 requires a technician signature to close current reports. Unsigned drafts can be saved. The signature must match the technician name and reference a PNG attached to FIN.02; changing the name requires signing again. Migrated drafts retain the signature requirement. Closed originals keep their history.
 
+## Administrative closure and time adjustment
+
+An administrator can close a synchronized technician draft by submitting its current
+revision alone. The server checks the stored answers, required photographs and signatures,
+uses its own clock and resolves the linked visit. Changes still on another device are
+outside this operation. A stale request requires a fresh read.
+
+A separate administrator action edits just the start and finish of a closed report.
+The client converts local device times to instants and the server stores UTC in both
+the row and payload. The report ID, owner, evidence, historical snapshot and work-order
+resolution time stay intact. An active full correction blocks this action. The audit
+records the administrator, owner and revision, with old and new times for a time edit.
+
 ## Administrator correction of closed reports
 
 Windows/Linux desktop administrators can create a private working copy of a closed report.
